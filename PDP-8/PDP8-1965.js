@@ -35,11 +35,11 @@ class PDP8 {
         this.fault = null;
         this.instructionCount = 0;
     }
-
+    /** Skip the next instruction (used by skip instructions and devices). */
     skip() {
         this.pc = (this.pc + 1) & MASK;
     }
-
+    /** Run one instruction. Returns true while the machine is still running. */
     step() {
         if (this.halted) return false;
 
@@ -56,5 +56,16 @@ class PDP8 {
         return !this.halted;
     }
 
-    
+     /** Run until halted or `maxSteps` instructions. Returns instructions executed. */
+     run(maxSteps = 100000) {
+        let n = 0;
+        while ( n < maxSteps && this.step()) n++;
+        return n;
+     }
+
+     state() {
+        
+     }
+
+
 }
