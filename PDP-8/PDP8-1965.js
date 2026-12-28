@@ -16,3 +16,27 @@
  * extended memory (fields). EAE instructions halt the machine with a fault.
  */
 
+const MASK = 0o7777;
+const oct = (n, w = 4) => n.toString(8).padStart(w, '0');
+
+class PDP8 {
+    constructor(bus) {
+        this.bus = bus;
+        this.reset();
+    }
+
+    reset() {
+        this.pc = 0o200; // convention; on real hardware you key in the start address
+        this.ac = 0;
+        this.l = 0;
+        this.mq = 0;
+        this.sr = 0; // front-panel switch register
+        this.halted = false;
+        this.fault = null;
+        this.instructionCount = 0;
+    }
+
+    skip() {
+        
+    }
+}
