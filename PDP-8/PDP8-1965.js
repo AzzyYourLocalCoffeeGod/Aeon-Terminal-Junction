@@ -37,6 +37,24 @@ class PDP8 {
     }
 
     skip() {
-        
+        this.pc = (this.pc + 1) & MASK;
     }
+
+    step() {
+        if (this.halted) return false;
+
+        const instrAddr = this.pc;
+        const instr = this.bus.read(instrAddr);
+        this.pc = (instrAddr + 1) & MASK;
+
+        const op = instr >> 9;
+        if (op <= 5) this._memRef(op, instr, instrAddr);
+        else if (op === 6) this._iot(instr);
+        else this._operate(instr);
+
+        this.instructionCount++;
+        return !this.halted;
+    }
+
+    
 }
