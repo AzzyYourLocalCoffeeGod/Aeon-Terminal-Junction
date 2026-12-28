@@ -56,16 +56,26 @@ class PDP8 {
         return !this.halted;
     }
 
-     /** Run until halted or `maxSteps` instructions. Returns instructions executed. */
-     run(maxSteps = 100000) {
+    /** Run until halted or `maxSteps` instructions. Returns instructions executed. */
+    run(maxSteps = 100000) {
         let n = 0;
-        while ( n < maxSteps && this.step()) n++;
+        while (n < maxSteps && this.step()) n++;
         return n;
-     }
+    }
 
-     state() {
-        
-     }
+    state() {
+        return {
+            pc: this.pc, ac: this.ac, 1: this.l, mq: this.mq,
+            halted: this.halted, fault: this.fault,
+        };
+    }
+
+    toString() {
+        return `PC=${oct(this.pc)} AC=${oct(this.ac)} L=${this.l}
+        MQ=${oct(this.mq)}`;
+    }
+
+    // ---- memory-reference instructions ------------------------------------
 
 
 }
