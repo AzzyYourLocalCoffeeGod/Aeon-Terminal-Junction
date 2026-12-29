@@ -65,7 +65,7 @@ class PDP8 {
 
     state() {
         return {
-            pc: this.pc, ac: this.ac, 1: this.l, mq: this.mq,
+            pc: this.pc, ac: this.ac, l: this.l, mq: this.mq,
             halted: this.halted, fault: this.fault,
         };
     }
@@ -124,6 +124,27 @@ class PDP8 {
                 break;
 
         }
+    }
+    // IOT time; its cold outside and tea is great :)
+    _iot(instr) {
+        const code = (instr >> 3) & 0o77;
+        const pulses = instr & 7;
+        const device = this.bus.devices.get(code);
+        if (device) device.iot(pulses, this);
+        // it was at this point I realized i'm building this in the wrong
+        //order oof
+
+    }
+    // operation instructions
+    _operate(instr){
+        if (!(instr & 0o400)) this._group1(instr);
+        else if (!(instr & 0o001)) this._group2(instr);
+        else this._group3(instr);
+    }
+
+    //group 1 order of stuff
+    _group1(instr) {
+
     }
 
 
