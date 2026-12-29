@@ -76,6 +76,14 @@ class PDP8 {
     }
 
     // ---- memory-reference instructions ------------------------------------
-
+    
+    _effectiveAddress(instr, instrAddr) {
+        let ea = instr & 0o177; //offset
+        if (instr & 0o200) ea |= instrAddr & 0o7600; //current page (instr page)
+        if (instr & 0o400) {
+            
+        }
+        
+    }
 
 }
