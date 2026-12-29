@@ -80,10 +80,51 @@ class PDP8 {
     _effectiveAddress(instr, instrAddr) {
         let ea = instr & 0o177; //offset
         if (instr & 0o200) ea |= instrAddr & 0o7600; //current page (instr page)
-        if (instr & 0o400) {
-            
+        if (instr & 0o400) {           // indirect iirc
+            if (ea >= 0o10 && ea <= 0o17) {//this auto-index register
+                this.bus.write(ea, (this.bus.read(ea) + 1) & MASK);
+            }
+            ea = this.bus.read(ea); 
         }
-        
+        return ea;
     }
+
+    _memRef(op, instr, instrAddr) {
+        const ea = this._effectiveAddress(instr, instrAddr);
+        const bus = this.bus;
+        switch(op) {
+            case 0: //AND 0 = AND its the first assigned bit
+              this.ac &= bus.read(ea);
+              break;
+            
+            case 1: { //TAD complementing add, carry out comps l
+                const sum = this.ac + bus.read(ea);
+                if (sum > MASK) this.l ^= 1;
+                this.ac = sum & MASK;
+                break;
+            }
+            case 2: { //ISZ I should have not lost the paper i wrote this down on
+                const v = (bus.read(ea) + 1 & MASK);
+                bus.write(ea, v);
+                if (v === 0) this.skip();
+                break;
+            }
+            case 3: // DCA
+                bus.write(ea, this.ac);
+                this.ac = 0;
+                break;
+
+            case 4: //JMS
+                bus.write(ea, this.pc);
+                this.pc = (ea + 1) & MASK;
+                break;
+            
+            case 5: //JMP
+                this.pc = ea;
+                break;
+
+        }
+    }
+
 
 }
