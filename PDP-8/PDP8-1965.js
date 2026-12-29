@@ -171,6 +171,20 @@ class PDP8 {
 
     }
     // group 2 stuff
+    _group2(instr) {
+        const negative = (this.ac & 0o4000) !== 0;
+        const zero = this.ac === 0;
+        const sma = (instr & 0o100) !== 0;
+        const sza = (instr & 0o040) !== 0;
+        const snl = (instr & 0o020) !== 0;
+        const reverse = (instr & 0o010) !== 0;
+
+        const cond = (sma && negative) || (sza && zero) ||
+        (snl && this.l === 1);
+        if ( reverse ? !cond : cond) this.skip();
+
+        
+    } 
 
 
 }
