@@ -144,8 +144,33 @@ class PDP8 {
 
     //group 1 order of stuff
     _group1(instr) {
+        if (instr & 0o200) this.ac = 0; //cla
+        if (instr & 0o100) this.l = 0; //cll
+        if (instr & 0o040) this.ac ^= MASK; // cma
+        if (instr & 0o020) this.l ^= 1; //cml
+        if (instr & 0o001) {
+            this.ac += 1;
+            if (this.ac > MASK) {
+                this.ac &= MASK;
+                this.l ^= 1;
+            }
+        }
+
+        const rotateRight = (instr & 0o010) !== 0;
+        const rotateLeft = (instr & 0o004) !== 0;
+        const twice = (instr & 0o002) !== 0;
+        if (twice && !rotateRight && !rotateLeft) {
+            this.ac = ((this.ac & 0o77) << 6) | (this.ac >> 6);
+        } else if (rotateRight) {
+            for (let i = 0; i < (twice ? 2 : 1); i++) {
+                const newL = this.ac & 1;
+                this.ac = (this.ac >> 1) | (this.l << 11);
+                this.l = newL;
+            }
+        }
 
     }
+    // group 2 stuff
 
 
 }
