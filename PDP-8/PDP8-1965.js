@@ -183,8 +183,31 @@ class PDP8 {
         (snl && this.l === 1);
         if ( reverse ? !cond : cond) this.skip();
 
-        
+        if (instr & 0o200) this.ac = 0; //cla
+        if (instr & 0o004) this.ac |= this.sr; //osr
+        if (instr & 0o002) this.halted = true;    //hlt
+    }
+    // group 3 MQ registers
+    _group3(instr) {
+        if (instr & 0o056) {
+            this.fault(`EAE instruction ${oct(instr)} not implemented`);
+            return;
+        }
+        if (instr & 0o200) this.ac = 0;
+        const oldMq = this.mq;
+        if (instr & 0o020) {
+            this.mq = this.ac;
+            this.ac = 0;
+        }
+        if (instr & 0o100) this.ac |= oldMq;
+
     } 
 
-
+    _fault(message) {
+        this.halted = true;
+        this.fault = message;
+    }
 }
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { PDP8 };
+else globalThis.PDP8 = PDP8;
