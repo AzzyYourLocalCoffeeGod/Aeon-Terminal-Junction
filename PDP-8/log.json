@@ -1,0 +1,16 @@
+{
+  "id": "pdp8",
+  "decade": "1960s",
+  "machine": "DEC PDP-8",
+  "year": 1965,
+  "wordBits": 12,
+  "addrBits": 12,
+  "core": "pdp8",
+  "languages": [
+    "PAL assembly",
+    "FOCAL"
+  ],
+  "defaultLang": "PAL assembly",
+  "guides": [],
+  "status": "in-development"
+}
