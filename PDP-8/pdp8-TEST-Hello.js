@@ -1,7 +1,7 @@
 'use strict';
 
-const { Bus } = require('./PDP-8/bus');
-const { PDP8 } = require('./PDP-8/pdp8');
+const { Bus } = require('./bus');
+const { PDP8 } = require('./pdp8');
 const { Teletype } = require('./Teletype');
 
 const bus = new Bus({ wordBits: 12, size: 4096 });
