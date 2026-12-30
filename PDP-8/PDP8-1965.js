@@ -167,6 +167,12 @@ class PDP8 {
                 this.ac = (this.ac >> 1) | (this.l << 11);
                 this.l = newL;
             }
+        } else if (rotateLeft) {
+            for (let i = 0; i < (twice ? 2 : 1); i++) {
+                const newL = (this.ac >> 11) & 1;
+                this.ac = ((this.ac << 1) | this.l) & MASK;
+                this.l = newL;
+            }
         }
 
     }
@@ -190,7 +196,7 @@ class PDP8 {
     // group 3 MQ registers
     _group3(instr) {
         if (instr & 0o056) {
-            this.fault(`EAE instruction ${oct(instr)} not implemented`);
+            this._fault(`EAE instruction ${oct(instr)} not implemented`);
             return;
         }
         if (instr & 0o200) this.ac = 0;
