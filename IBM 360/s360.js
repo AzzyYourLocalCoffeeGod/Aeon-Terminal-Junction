@@ -72,5 +72,5 @@ class System360 {
         this.instructionCount = 0;
     }
 
-    
+
 }
